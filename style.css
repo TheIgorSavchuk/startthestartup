@@ -1,0 +1,371 @@
+/* =========================
+   GLOBAL
+========================= */
+
+:root {
+  --background: #0c0d12;
+  --foreground: #f5f5fa;
+  --muted: #9294a5;
+  --border: #252735;
+  --accent: #a78bfa;
+  --accent-blue: #67b7ff;
+  --surface: #12141d;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 100px;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* =========================
+   NAVIGATION
+========================= */
+
+.navbar {
+  width: 100%;
+  padding: 30px 8%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--border);
+  background: rgba(12, 13, 18, 0.9);
+}
+
+.brand {
+  color: white;
+  font-size: 21px;
+  font-weight: 800;
+  text-decoration: none;
+  letter-spacing: -0.8px;
+  transition: color 0.3s ease;
+}
+
+.brand:hover {
+  color: var(--accent);
+}
+
+.nav-links {
+  display: flex;
+  gap: 35px;
+}
+
+.nav-links a {
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  position: relative;
+  transition: color 0.3s ease;
+}
+
+.nav-links a::after {
+  content: "";
+  position: absolute;
+  width: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--accent), var(--accent-blue));
+  left: 0;
+  bottom: -7px;
+  transition: width 0.3s ease;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  color: white;
+}
+
+.nav-links a:hover::after,
+.nav-links a.active::after {
+  width: 100%;
+}
+
+/* =========================
+   MAIN CONTENT
+========================= */
+
+.main-content {
+  width: min(850px, 84%);
+  margin: 120px auto;
+  flex: 1;
+}
+
+.intro {
+  margin-bottom: 75px;
+}
+
+.eyebrow {
+  color: var(--accent);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  margin-bottom: 25px;
+}
+
+h1 {
+  font-size: clamp(38px, 6vw, 68px);
+  font-weight: 800;
+  letter-spacing: -3px;
+  line-height: 1.1;
+}
+
+.subtitle {
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.8;
+  max-width: 500px;
+  margin-top: 22px;
+}
+
+/* =========================
+   TABLE OF CONTENTS
+========================= */
+
+.toc {
+  border-top: 1px solid var(--border);
+}
+
+.toc-item {
+  display: grid;
+  grid-template-columns: 45px 1fr 25px;
+  align-items: center;
+  gap: 15px;
+  padding: 27px 5px;
+  border-bottom: 1px solid var(--border);
+  color: white;
+  text-decoration: none;
+  transition:
+    padding 0.3s ease,
+    background 0.3s ease;
+}
+
+.toc-item:hover {
+  padding-left: 15px;
+  background: var(--surface);
+}
+
+.stage-number {
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.stage-title {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  line-height: 1.6;
+  transition: color 0.3s ease;
+}
+
+.toc-item:hover .stage-title {
+  color: var(--accent);
+}
+
+.arrow {
+  color: var(--muted);
+  font-size: 17px;
+  transition:
+    transform 0.3s ease,
+    color 0.3s ease;
+}
+
+.toc-item:hover .arrow {
+  color: var(--accent-blue);
+  transform: translate(3px, -3px);
+}
+
+/* =========================
+   STAGE CONTENT
+========================= */
+
+.stages {
+  margin-top: 130px;
+}
+
+.stage-section {
+  padding: 65px 0;
+  border-top: 1px solid var(--border);
+  scroll-margin-top: 50px;
+}
+
+.stage-label {
+  color: var(--accent);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.stage-section h2 {
+  font-size: clamp(25px, 4vw, 38px);
+  letter-spacing: -1px;
+  margin-top: 20px;
+}
+
+.stage-section p,
+ul,
+ol {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.9;
+  max-width: 550px;
+  margin-top: 20px;
+}
+
+/* =========================
+   CONTACT PAGE
+========================= */
+
+.contact-content {
+  width: min(850px, 84%);
+  margin: auto;
+  padding: 120px 0;
+  flex: 1;
+}
+
+.contact-link {
+  display: inline-flex;
+  gap: 15px;
+  align-items: center;
+  margin-top: 45px;
+  color: var(--accent);
+  font-size: 17px;
+  text-decoration: none;
+  border-bottom: 1px solid var(--accent);
+  padding-bottom: 10px;
+  transition:
+    color 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.contact-link:hover {
+  color: var(--accent-blue);
+  border-color: var(--accent-blue);
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+.footer {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr 1fr;
+  align-items: center;
+  gap: 30px;
+  padding: 45px 8%;
+  border-top: 1px solid var(--border);
+  background: #0a0b10;
+}
+
+.footer-brand {
+  font-size: 25px;
+  font-weight: 800;
+  letter-spacing: -1px;
+  white-space: nowrap;
+  color: white;
+}
+
+.disclaimer {
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.8;
+  max-width: 350px;
+  justify-self: center;
+}
+
+.github-link {
+  color: var(--accent);
+  font-size: 11px;
+  font-weight: 700;
+  text-decoration: none;
+  letter-spacing: 1px;
+  justify-self: end;
+  transition: color 0.3s ease;
+}
+
+.github-link:hover {
+  color: var(--accent-blue);
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 700px) {
+  .navbar {
+    padding: 25px 6%;
+    gap: 20px;
+  }
+
+  .brand {
+    font-size: 17px;
+  }
+
+  .nav-links {
+    gap: 16px;
+  }
+
+  .nav-links a {
+    font-size: 9px;
+  }
+
+  .main-content {
+    margin: 85px auto;
+  }
+
+  .intro {
+    margin-bottom: 55px;
+  }
+
+  .toc-item {
+    grid-template-columns: 30px 1fr 20px;
+    gap: 10px;
+    padding: 23px 3px;
+  }
+
+  .stage-title {
+    font-size: 10px;
+  }
+  .footer {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    padding: 35px 6%;
+  }
+
+  .disclaimer,
+  .github-link {
+    justify-self: start;
+  }
+
+  .footer-brand {
+    font-size: 22px;
+  }
+}
+
+/* =========================
+   ACCESSIBILITY
+========================= */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
